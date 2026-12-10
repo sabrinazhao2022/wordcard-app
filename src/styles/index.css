@@ -146,6 +146,19 @@ select:focus-visible,
   perspective: 1400px;
 }
 
+/* 页面切换：只做进场淡入，不写终态也不做退场。
+   动画不执行时元素保持自然可见状态，避免出现"内容区透明"的假空白页。 */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

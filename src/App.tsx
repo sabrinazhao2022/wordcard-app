@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { AppLayout } from './components/layout/AppLayout'
 import { AddWordDialog } from './components/dialogs/AddWordDialog'
 import { FinishSessionDialog } from './components/dialogs/FinishSessionDialog'
@@ -43,10 +42,17 @@ function App() {
     setAddOpen(true)
   }
 
+  // 切换页面时清空搜索词：顶栏搜索是全站共享的，
+  // 残留的关键词会把目标页面过滤成"空列表"，看起来像页面没内容。
+  const changePage = (next: PageId) => {
+    setPage(next)
+    setSearch('')
+  }
+
   const uiValue: UIContextValue = useMemo(
     () => ({
       page,
-      setPage,
+      setPage: changePage,
       search,
       setSearch,
       openAddWord,
@@ -78,17 +84,11 @@ function App() {
     <ToastProvider>
       <UIContext.Provider value={uiValue}>
         <AppLayout>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={page}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {renderPage()}
-            </motion.div>
-          </AnimatePresence>
+          {/* 只做进场淡入，不做退场动画：mode="wait" 的退场回调一旦丢失，
+              旧页面会停在 opacity:0，新页面永远不挂载，内容区就变成空白。 */}
+          <div key={page} className="page-enter">
+            {renderPage()}
+          </div>
         </AppLayout>
 
         <AddWordDialog open={addOpen} onClose={() => setAddOpen(false)} editingWord={editingWord} />
