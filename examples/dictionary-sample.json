@@ -1,0 +1,26 @@
+[
+  {
+    "word": "ephemeral",
+    "phonetic": "/ɪˈfemərəl/",
+    "part_of_speech": "adj.",
+    "definition_zh": "短暂的；转瞬即逝的",
+    "definition_en": "Lasting for a very short time.",
+    "collocations": ["ephemeral nature", "ephemeral trend"],
+    "examples": [
+      { "en": "Fame in the digital age is often ephemeral.", "zh": "数字时代的名声往往转瞬即逝。" }
+    ],
+    "decks": ["Academic English", "GRE Vocabulary"]
+  },
+  {
+    "word": "empirical",
+    "phonetic": "/emˈpɪrɪkl/",
+    "part_of_speech": "adj.",
+    "definition_zh": "实证的；经验主义的",
+    "definition_en": "Based on observation or experiment rather than theory alone.",
+    "collocations": ["empirical evidence", "empirical study"],
+    "examples": [
+      { "en": "The claim lacks empirical support.", "zh": "这一说法缺乏实证支持。" }
+    ],
+    "decks": ["Academic English"]
+  }
+]

@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper-bg: #f3efe6;
+  --paper-card: #faf7ef;
+  --paper-ink: #29271f;
+  --paper-muted: #a99c87;
+  --paper-line: #ddd5c8;
+  --paper-mastered: #a7b69a;
+  --paper-review: #9cb5c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: Inter, 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ddd5c8;
+  color: #29271f;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5ccbb;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bdb09a;
+  background-clip: content-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #9cb5c6;
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* 细腻纸张纹理，用 SVG 噪点叠加，不影响可读性 */
+  .paper-grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .paper-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .desk-surface {
+    background-color: var(--paper-bg);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.38), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(160, 145, 120, 0.07), transparent 46%);
+  }
+
+  /* 现实模式桌面：柔和的米色桌垫 + 细密纹理，让卡片像放在真实桌面上 */
+  .reality-surface {
+    background-color: #e9e0cd;
+    background-image:
+      radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.5), transparent 40%),
+      radial-gradient(circle at 82% 86%, rgba(120, 100, 70, 0.12), transparent 46%),
+      repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(90deg, rgba(120, 100, 70, 0.025) 0 1px, transparent 1px 6px);
+    box-shadow:
+      inset 0 2px 14px rgba(41, 39, 31, 0.09),
+      inset 0 0 0 6px rgba(255, 255, 255, 0.2);
+  }
+
+  .field {
+    @apply w-full rounded-md border border-paper-line bg-white/50 px-3 py-2 text-sm text-paper-ink placeholder:text-paper-muted/70 transition-colors duration-150 focus:border-paper-review focus:bg-white focus:outline-none;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-paper-muted;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl font-semibold tracking-tight text-paper-ink;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-paper-muted;
+  }
+}
+
+/* 3D 翻转所需 */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.perspective-card {
+  perspective: 1400px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
