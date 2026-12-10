@@ -6,6 +6,8 @@
 
 > 学习不是不断增加背诵任务，而是逐渐减少尚未掌握的单词。
 
+**🔗 在线试用**：<https://sabrinazhao2022.github.io/wordcard-app/>
+
 ---
 
 ## 界面预览
@@ -48,7 +50,13 @@
 
 ## 快速开始
 
-### 方式一：单文件版（最推荐 · 复制到任何设备都能用）
+### 方式一：在线版（零安装）
+
+直接打开 **<https://sabrinazhao2022.github.io/wordcard-app/>**，不用下载任何文件。
+
+数据同样保存在你自己浏览器的 localStorage 里，不同设备之间不互通（要不要同步取决于你，目前不做云端）。
+
+### 方式二：单文件版（离线 · 复制到任何设备都能用）
 
 直接双击项目根目录的 **`WORDCARD.html`**。
 
@@ -62,7 +70,7 @@
 >
 > **注意**：请打开 `WORDCARD.html`，不要直接双击 `index.html`——它是开发源码入口，用了绝对路径和 ES Module，双击会白屏。
 
-### 方式二：开发模式（仅当你想修改源码时用）
+### 方式三：开发模式（仅当你想修改源码时用）
 
 双击 **`start-wordcard-dev.bat`**，它会检查 Node.js → 首次自动装依赖 → 启动开发服务器 → 打开浏览器（http://127.0.0.1:5173）。
 
@@ -244,15 +252,23 @@ wordcard/
 
 ## 部署说明
 
-本项目是纯前端静态站点，可直接部署到 Vercel：
+### GitHub Pages（已配置）
 
-1. Import Project，选择 `wordcard` 目录
+仓库自带 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)：推送到 `main` 即自动 `npm ci` → `npm run build` → 把 `dist` 发布到 Pages。
+
+线上地址：<https://sabrinazhao2022.github.io/wordcard-app/>
+
+首次使用需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（已设置过则不用管）。
+
+### Vercel（可选）
+
+1. Import Project，选择本仓库
 2. Framework Preset 选 **Vite**
 3. Build Command：`npm run build`
 4. Output Directory：`dist`
 5. 无需环境变量
 
-> 注意：本地模式的数据存在用户自己的浏览器里，不会跨设备同步。若将来需要多设备同步，按 Phase 2 接入 Supabase 即可。
+> 注意：本地模式的数据存在用户自己的浏览器里，不会跨设备同步，也**不会上传到任何服务器**。若将来需要多设备同步，按 Phase 2 接入 Supabase 即可。
 
 ---
 
